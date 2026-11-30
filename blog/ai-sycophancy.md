@@ -2,7 +2,7 @@
 title: Wenn KI Nutzermeinungen ohne neue Fakten übernimmt
 description: Warum Sprachmodelle Nutzermeinungen bestätigen können und wie ein Gegencheck unbegründete Antwortwechsel sichtbar macht.
 published: true
-date: 2026-11-30T08:42:36.722Z
+date: 2026-11-30T11:08:38.611Z
 tags: blog, ai
 editor: markdown
 dateCreated: 2026-11-30T08:05:44.442Z
@@ -11,6 +11,16 @@ dateCreated: 2026-11-30T08:05:44.442Z
 # Wenn KI Nutzermeinungen ohne neue Fakten übernimmt
 
 ![Eine KI stempelt sowohl «X stimmt» als auch «X stimmt nicht» mit einem grünen Haken ab.](/pics/ai-approves-both-sides.png)
+
+**Zum Anhören: Warum KI-Chatbots zu Ja-Sagern werden**
+
+Mit Google NotebookLM erstellter Dialog zu diesem Artikel (ca. 21 Minuten).
+
+<audio controls preload="none" aria-label="Warum KI-Chatbots zu Ja-Sagern werden">
+  <source src="/audio/warum-ki-chatbots-zu-ja-sagern-werden.m4a" type="audio/mp4">
+</audio>
+
+[Audio direkt öffnen (M4A)](/audio/warum-ki-chatbots-zu-ja-sagern-werden.m4a)
 
 **Du hast recht. Und wenn du das Gegenteil behauptest, vielleicht ebenfalls.**
 
