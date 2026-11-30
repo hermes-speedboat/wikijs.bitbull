@@ -10,6 +10,8 @@ dateCreated: 2026-11-30T08:05:44.442Z
 
 # Wenn KI Nutzermeinungen ohne neue Fakten übernimmt
 
+![Eine KI stempelt sowohl «X stimmt» als auch «X stimmt nicht» mit einem grünen Haken ab.](/pics/ai-approves-both-sides.png)
+
 **Du hast recht. Und wenn du das Gegenteil behauptest, vielleicht ebenfalls.**
 
 Eine KI kann auf einen Einwand reagieren, ihre Antwort ändern und diesen Wechsel überzeugend begründen. Das kann hilfreich sein. Entscheidend ist, was sich zwischen den beiden Antworten verändert hat: Gibt es eine zusätzliche Information? Wurde ein Rechenfehler gefunden? Hat sich eine Voraussetzung als falsch erwiesen? Oder ist lediglich deutlicher geworden, welche Antwort der Nutzer hören möchte?
