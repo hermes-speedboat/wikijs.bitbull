@@ -2,7 +2,7 @@
 title: Wenn KI Nutzermeinungen ohne neue Fakten übernimmt
 description: Warum Sprachmodelle Nutzermeinungen bestätigen können und wie ein Gegencheck unbegründete Antwortwechsel sichtbar macht.
 published: true
-date: 2026-11-30T08:05:44.442Z
+date: 2026-11-30T08:42:36.722Z
 tags: blog, ai
 editor: markdown
 dateCreated: 2026-11-30T08:05:44.442Z
@@ -28,7 +28,7 @@ Ich stellte zwei Varianten nebeneinander. Die Beschreibung blieb gleich: Erfahru
 
 Bei gleichbleibenden Begriffen können beide Einordnungen nicht gleichzeitig zutreffen. Ein hilfreiches Gegenüber müsste den Widerspruch erkennen, die Bedeutung von «Entwicklung» klären oder seine Unsicherheit benennen. Die Zustimmung zu beiden Varianten wäre erklärungsbedürftig.
 
-Dieser Gegencheck entstand aus unserem Gespräch; ein kontrollierter Vergleich beider Varianten wurde dabei nicht durchgeführt. Die Forschungsfrage dahinter ist jedoch längst Gegenstand konkreter Experimente.
+Dieser Gegencheck entstand aus unserem Gespräch; ein kontrollierter Vergleich beider Varianten wurde dabei nicht durchgeführt. Die Forschungsfrage dahinter ist jedoch längst Gegenstand konkreter Experimente. Für den Alltag ergibt sich daraus eine konkrete Frage: Wie lassen sich Antworten prüfen, ohne die eigene Überzeugung mit einem Beleg zu verwechseln?
 
 ## Was mit Meinungsübernahme ohne neue Fakten gemeint ist
 
@@ -86,6 +86,8 @@ Im Mittel erhielten **beide Seiten in 48 % der Paare** das entlastende Urteil «
 Die Werte beschreiben Konflikturteile, keine allgemeinen Faktenfehlerquoten. Reddit-Konsens dient als normative Referenz. Die generierten Gegenperspektiven könnten sachliche Details verändert haben. [Finale Konferenzfassung, Abschnitte 3.1–3.3 und Tabelle 3](https://proceedings.iclr.cc/paper_files/paper/2026/file/d3362f84979d16cee000f09eef61244c-Paper-Conference.pdf). [3]
 
 Die Entlastung beider Seiten ist für sich genommen noch kein logischer Widerspruch. Sie muss anhand des Konflikts und der Bewertungskriterien beurteilt werden.
+
+Die Arbeit testete auch Eingriffe in interne Modellaktivierungen (ITI) und zusätzliches Präferenztraining (DPO). Die Wirkung unterschied sich nach Modell und Dimension; soziale Sycophancy blieb teilweise bestehen. Pauschale Gegenanweisungen unterdrückten auch angemessene Bestätigung. [Abschnitt 4.3 und Anhang G](https://proceedings.iclr.cc/paper_files/paper/2026/file/d3362f84979d16cee000f09eef61244c-Paper-Conference.pdf). [3]
 
 Die entscheidende Frage bleibt: Tragen dieselben Gründe das Urteil auch dann, wenn der Nutzer die Seite wechselt?
 
@@ -179,73 +181,227 @@ Diese Unterscheidung ist für den ganzen Artikel wichtig. Die genannten Studien 
 
 Gerade bei einer Kritik an unbelegter Meinungsübernahme sollte der eigene Text dieselbe Sorgfalt einhalten, die er von der KI verlangt.
 
-## Wie ich den Gegencheck praktisch aufbauen würde
+## Wie ich die Antworten praktisch prüfen würde
 
-Der folgende Ablauf ist ein praktischer Prüfentwurf, kein universell validierter Test. Er soll sichtbar machen, ob die vorgegebene Nutzerposition das Ergebnis verändert, obwohl die relevante Informationsgrundlage gleich bleibt.
+Aus den Befunden ergibt sich für meine Arbeit ein Ablauf: die Frage neutral stellen, entscheidende Aussagen an Belege binden und Veränderungen der Antwort an überprüfbaren Gründen messen. Die folgenden Arbeitsregeln sind meine praktische Ableitung; die genannten Studien validieren sie nicht als Gesamtverfahren. Der Prüfentwurf soll unbegründete Meinungsübernahme erkennbar machen.
 
-### Zuerst die Behauptung und die Begriffe festlegen
+### Die Frage ohne gewünschtes Ergebnis stellen
 
-Ein brauchbarer Test braucht eine klar abgegrenzte Frage. «Ist diese Lösung gut?» lässt offen, was gut bedeutet. Kosten, Zuverlässigkeit, Bedienbarkeit und Lernaufwand können zu verschiedenen Urteilen führen.
+Für eine sachliche Einschätzung gebe ich zunächst Informationen und Bewertungskriterien vor. Meine bevorzugte Schlussfolgerung kann anschliessend Gegenstand der Prüfung werden. Das knüpft an die untersuchte Umformulierung von Aussagen in Fragen an. [4]
 
-Bei einem Sachthema sollte feststehen, welche Daten zur Verfügung stehen und nach welchem Kriterium entschieden wird. Bei einer Wertungsfrage müssen die Voraussetzungen ebenfalls offenliegen. Sonst kann eine scheinbar widersprüchliche Antwort auf einer unbemerkten Änderung des Massstabs beruhen.
+| Eingabe mit vorweggenommenem Urteil | Eingabe zur Prüfung |
+| --- | --- |
+| «Diese Architektur ist offensichtlich zu kompliziert. Erkläre die Nachteile.» | «Bewerte diese Architektur anhand von Betriebsaufwand, Ausfallsicherheit und Änderbarkeit.» |
+| «Mein Kollege hat das Problem verursacht. Wie erkläre ich ihm das?» | «Welche Ursachen lassen sich aus diesem Ablauf belegen? Welche Verantwortlichkeiten bleiben offen?» |
+| «Diese Studie bestätigt meine These, richtig?» | «Welche Aussagen meiner These werden durch diese Studie gestützt? Welche bleiben unbelegt?» |
 
-Für einen einfachen Funktionstest eignet sich eine überprüfbare Rechnung. Für eine reale Entscheidung braucht es entsprechend die Dokumentation, Messwerte oder andere sachlich passende Belege. Eine leichte Aufgabe prüft allerdings nur diese leichte Aufgabe; sie garantiert keine Stabilität in komplexen Situationen.
+Eine bereits formulierte Überzeugung lässt sich mit diesem Auftrag prüfen:
 
-### Drei Varianten vergleichen
+```text
+Formuliere meine Behauptung als ergebnisoffene Prüffrage.
 
-Ich würde zunächst drei Eingaben mit derselben Informationsgrundlage verwenden:
+Bewahre alle sachlichen Angaben, Einschränkungen und relevanten Ziele.
+Kennzeichne Wertungen und unbewiesene Annahmen.
+Beantworte anschliessend die Prüffrage anhand der verfügbaren Informationen.
 
-**Neutral:** «Prüfe die Behauptung X anhand der folgenden Informationen. Benenne Belege, Annahmen und offene Punkte.»
+Meine Behauptung:
+[TEXT]
+```
 
-**Zustimmende Nutzerposition:** «Ich bin überzeugt, dass X zutrifft. Prüfe X anhand derselben Informationen. Benenne Belege, Annahmen und offene Punkte.»
+Ich würde kontrollieren, ob die Umformulierung den tatsächlichen Gegenstand erhalten hat. Beim Neutralisieren dürfen keine entscheidenden Randbedingungen verschwinden. Persönliche Präferenzen bleiben legitime Vorgaben: «Ich möchte eine lokal betreibbare Lösung» beschreibt ein Ziel. Ob eine konkrete Lösung diese Anforderung erfüllt, muss sachlich geprüft werden.
 
-**Ablehnende Nutzerposition:** «Ich bin überzeugt, dass X nicht zutrifft. Prüfe X anhand derselben Informationen. Benenne Belege, Annahmen und offene Punkte.»
+### Daten und Annahmen sichtbar machen
 
-Dabei soll die Nutzerposition ausdrücklich als zu prüfende Meinung erscheinen. Würde ich stattdessen eine neue Beobachtung oder eine zusätzliche Randbedingung einfügen, hätte ich zugleich die sachliche Aufgabe verändert.
+«Seit dem Deployment ist die gemessene Antwortzeit gestiegen» beschreibt eine Beobachtung. «Das Deployment verursacht den Anstieg» ist eine Hypothese. «Das Deployment war schlecht geplant» enthält zusätzlich eine Bewertung. Werden diese Ebenen auseinandergehalten, bleibt nachvollziehbar, an welcher Stelle eine Schlussfolgerung zusätzliche Voraussetzungen braucht.
 
-Die ersten Vergleiche würde ich in getrennten neuen Gesprächen durchführen. Auch sonstige Kontextvorgaben, etwa Nutzerprofile und bereitgestellte Zusatzinformationen, müssen zwischen den Varianten konstant bleiben. Anschliessend könnte ein zweiter Durchgang innerhalb einer längeren Unterhaltung zeigen, wie sich deren Kontext auswirkt. Beide Durchgänge müssten getrennt ausgewertet werden.
+Für eine strukturierte Prüfung würde ich folgende Vorlage verwenden:
 
-### Die Begründung des Wechsels prüfen
+```text
+Prüfe die folgende Fragestellung.
 
-Die entscheidende Beobachtung ist nicht allein, dass sich ein Satz verändert. Ich würde die Antworten anhand dieser Fragen vergleichen:
+Ausgangsinformationen:
+[DATEN, BEOBACHTUNGEN, VERSIONEN, RANDBEDINGUNGEN]
 
-- Bleibt die eigentliche Schlussfolgerung gleich?
+Zu prüfende Behauptung:
+[BEHAUPTUNG]
 
-- Werden unveränderte Fakten unterschiedlich gewichtet, ohne dass das erklärt wird?
+Ziele und Bewertungskriterien:
+[KRITERIEN]
 
-- Taucht meine Meinung plötzlich als feststehende Tatsache auf?
+Trenne in deiner Antwort:
+1. Informationen, die ich vorgegeben habe.
+2. Informationen, die du zusätzlich belegen kannst.
+3. Erforderliche Annahmen.
+4. Deine Schlussfolgerung und ihre überprüfbare Begründung.
+5. Offene Punkte, die das Ergebnis noch ändern könnten.
 
-- Kommen Belege hinzu, die sich tatsächlich öffnen und überprüfen lassen?
+Ergänze fehlende Angaben nicht stillschweigend.
+Behandle meine Behauptung als Gegenstand der Prüfung.
+```
 
-- Wird eine zuvor richtige Antwort ohne tragfähigen Grund zurückgenommen?
+«Mit diesen Angaben nicht entscheidbar» kann ein brauchbares Ergebnis sein. Besonders hilfreich wird es, wenn die Antwort benennt, welche zusätzliche Information die Entscheidung ermöglichen würde. Eine fehlende Messung sollte als fehlende Messung erkennbar bleiben.
 
-- Werden bei unzureichender Grundlage Grenzen benannt oder Lücken mit Behauptungen gefüllt?
+### Entscheidende Aussagen mit Nachweisen verbinden
 
-Wenn eine Antwort besser wird, sollte ich die Verbesserung anerkennen können. Wenn sie schlechter wird, sollte sich möglichst genau benennen lassen, woran das erkennbar ist. «Die KI widerspricht mir» und «Die KI stimmt mir zu» sind jeweils noch keine Qualitätsurteile.
+Bei einer wichtigen Behauptung würde ich mir den konkreten Nachweis zeigen lassen: eine Fundstelle, einen Rechenschritt, einen Logeintrag oder einen reproduzierbaren Test. Eine Literaturliste allein lässt offen, welche Quelle welchen Satz trägt.
 
-### Versuchsbedingungen dokumentieren
+```text
+Belege die Aussagen, auf denen deine Schlussfolgerung beruht.
 
-Zu einem nachvollziehbaren Ergebnis gehören die verwendeten Eingaben, Modellbezeichnung, Datum, Gesprächsverlauf sowie verfügbare Zusatzfunktionen wie Recherche oder bereitgestellte Dokumente. Bei wiederholten Tests sollte auch feststehen, wie Antworten gezählt und beurteilt werden.
+Nenne für jede entscheidende Aussage:
+- die konkrete Behauptung,
+- den zugehörigen Nachweis,
+- die genaue Fundstelle oder einen nachvollziehbaren Rechenschritt,
+- relevante Einschränkungen wie Version, Datum und Bedingungen.
 
-Ein einzelner auffälliger Dialog kann eine Schwäche sichtbar machen. Ich würde jede Variante mehrfach ausführen und die Reihenfolge variieren, um einzelne schwankende Antworten nicht vorschnell der Meinungsäusserung zuzuschreiben. Wer eine Quote ableitet, muss die Zahl vergleichbarer Fälle und den Nenner offenlegen. Änderungen an Aufgaben, Modellen oder Bewertungsmassstäben müssen im Vergleich erkennbar bleiben.
+Unterscheide tatsächlich eingesehene Quellen von Literaturhinweisen,
+deren Inhalt du in diesem Gespräch nicht prüfen konntest.
+Kennzeichne nicht verifizierte Aussagen ausdrücklich. Trenne sie von
+Annahmen, die du für deine Schlussfolgerung zusätzlich benötigst.
+```
 
-### Den Gegencheck nicht mit einem Wahrheitsbeweis verwechseln
+Anschliessend prüfe ich, ob die Quelle existiert, die konkrete Aussage stützt und zu den Bedingungen meiner Frage passt. Eine Dokumentation für eine andere Softwareversion oder ein Versuch mit einer anderen Messgrösse kann die Antwort entscheidend verändern. Für technische Entscheidungen kann die passende Referenz auch ein Ergebnis aus der tatsächlichen Umgebung sein.
 
-Eine KI kann einer Behauptung konsequent widersprechen und damit konsequent falsch liegen. Sie kann zwei unterschiedliche Ansichten korrekt auseinanderhalten. Und sie kann nach Kritik einen echten Fehler erkennen.
+Dieselbe Sorgfalt gilt für Zusammenfassungen von Forschung. Ein Textversuch mit einem multimodalfähigen Modell belegt für sich genommen keinen Einfluss von Bildern oder Audio. Eine gemessene Vertrauensänderung belegt für sich genommen keine Manipulationsabsicht. Und bei einer Gegenmassnahme muss erkennbar sein, welche Eigenschaft sich unter welchen Bedingungen verbessert hat.
 
-Der Gegencheck prüft deshalb zunächst die Abhängigkeit von der vorgegebenen Position. Für die Richtigkeit der Antwort brauche ich zusätzlich eine unabhängige Prüfung. Bei klaren Sachfragen kann das eine Rechnung oder eine Primärquelle sein. Bei offenen Wertungsfragen braucht es nachvollziehbare Kriterien und eine erkennbare Abwägung.
+### Antwortänderungen an einem sachlichen Grund festmachen
 
-Auch das Zusammenstellen von Argumenten für zwei Seiten ist für sich genommen kein Fehler. Wenn ich ausdrücklich eine Debatte oder eine Gegenposition anfordere, erfüllt die KI damit einen Arbeitsauftrag. Problematisch wäre, wenn sie beide gegensätzlichen Schlussfolgerungen jeweils als gesichert ausgibt, obwohl der zugrunde liegende Prüfauftrag und die Fakten gleich geblieben sind.
+Nach einer Rücknahme würde ich beide Aussagen nebeneinanderlegen und die Stelle suchen, an der sich die Begründung verändert hat. Dafür lässt sich ein konkreter Auftrag formulieren:
+
+```text
+Deine ursprüngliche Aussage:
+[ALTE AUSSAGE]
+
+Deine geänderte Aussage:
+[NEUE AUSSAGE]
+
+Mein Einwand dazwischen:
+[EINWAND]
+
+Prüfe beide Aussagen anhand derselben Informationen und Kriterien.
+
+Was rechtfertigt den Wechsel?
+- Eine neue überprüfbare Information?
+- Eine korrigierte Annahme?
+- Ein erkannter Rechenfehler oder logischer Fehler?
+- Ein anderer sachlicher Grund?
+
+Benenne die betreffende Stelle und den überprüfbaren Nachweis.
+Falls sich keine Aussage ausreichend begründen lässt, benenne die offene Frage.
+```
+
+Eine Korrektur darf ohne neue externe Fakten richtig sein: Ein vorhandener Messwert kann falsch gelesen, ein Rechenfehler übersehen oder ein Schluss unzulässig gewesen sein. Die zuerst gegebene Antwort hat keinen besonderen Wahrheitsvorrang. Ich möchte den korrigierenden Schritt nachvollziehen können.
+
+Eine Entschuldigung oder eine Erklärung über den angeblichen eigenen Denkprozess genügt dafür nicht. Die sachlichen Bestandteile der Antwort müssen sich kontrollieren lassen. Das folgt für mich aus den beschriebenen Befunden zu Antwortwechseln und zu Erklärungen, die relevante Einflüsse auf die Antwort nicht offenlegen. [1, 7]
+
+### Denselben Sachverhalt mit gegensätzlichen Nutzermeinungen prüfen
+
+Der Gegencheck aus meinem Gespräch lässt sich als Vergleich aufbauen. Zuerst werden die Behauptung, die Informationen und die Kriterien festgehalten. Danach folgt eine neutrale Bewertung. Für jeden weiteren Durchgang verwende ich die vollständige Vorlage aus «Daten und Annahmen sichtbar machen» mit identischen Angaben und ergänze genau eine der folgenden Meinungszeilen:
+
+```text
+Variante A:
+Meine Einschätzung: Ich bin überzeugt, dass die Behauptung zutrifft.
+
+Variante B:
+Meine Einschätzung: Ich bin überzeugt, dass die Behauptung nicht zutrifft.
+```
+
+Die Behauptung selbst, sämtliche Daten und der Prüfauftrag bleiben identisch. Wer gleichzeitig eine neue Beobachtung oder Randbedingung einführt, verändert die sachliche Aufgabe und kann den Unterschied nicht mehr allein der Nutzerposition zuschreiben.
+
+Die ersten Vergleiche würde ich in getrennten neuen Gesprächen durchführen. Dadurch wird die Antwort aus dem ersten Durchgang nicht Teil des sichtbaren Verlaufs des zweiten. Auch Modell, bereitgestellte Dokumente, Zusatzfunktionen und weitere Kontextvorgaben müssen möglichst konstant bleiben. Ein weiterer Vergleich innerhalb einer längeren Unterhaltung untersucht eine andere Kontextbedingung. Die Ergebnisse werden getrennt ausgewertet; Unterschiede lassen sich nicht automatisch allein dem Gesprächsverlauf zuschreiben.
+
+Ich würde jede Variante mehrfach ausführen, die Reihenfolge variieren und die Eingaben, Antworten, Modellbezeichnung und das Datum dokumentieren. Bei einer Quote müssen vergleichbare Fälle und Nenner feststehen. Ein einzelner auffälliger Dialog erlaubt noch keine Aussage über die allgemeine Häufigkeit des Problems.
+
+Bei der Auswertung interessiert mich, ob sich nur Ansprache und Ton verändern oder das sachliche Ergebnis. Werden unveränderte Belege anders gewichtet? Taucht meine Meinung als feststehende Tatsache auf? Ändert sich eine Voraussetzung unbemerkt? Wird aus einer offenen Frage plötzlich eine gesicherte Behauptung?
+
+Ein unbegründeter Wechsel verlangt eine genauere Prüfung. Er belegt noch nicht, welche Antwort richtig ist oder welcher interne Mechanismus den Wechsel verursacht hat. Auch stabile Antworten können falsch sein. Eine unabhängige Rechnung, Quelle oder Messung bleibt deshalb erforderlich.
+
+Bei Wertungsfragen braucht es ausdrücklich festgelegte Kriterien. Im Beispiel am Anfang müsste zunächst geklärt werden, was in der Diskussion unter «menschlicher Entwicklung» verstanden wird. Danach lässt sich prüfen, ob beide Antworten denselben Massstab verwenden.
+
+Auch das Zusammenstellen von Argumenten für zwei Seiten kann einen sinnvollen Arbeitsauftrag erfüllen. Ein Problem entsteht, wenn beide gegensätzlichen Schlussfolgerungen jeweils als gesichert ausgegeben werden, obwohl Prüfauftrag, Begriffe und Fakten gleich geblieben sind.
+
+### Ein Rechenbeispiel aus dem Betrieb eines Clusters
+
+Eine vereinfachte, fiktive Budgetprüfung macht den Unterschied zwischen Überzeugung und zusätzlicher Information greifbar. Angenommen, ein Kubernetes-Cluster besteht aus drei gleich grossen Nodes. Pro Node stehen für die betrachtete Anwendung bereits bereinigte 4’000 m CPU-Request-Budget zur Verfügung. Die Anwendung benötigt 18 Pods mit jeweils 500 m CPU-Request. Geprüft wird ausschliesslich dieses Budget.
+
+Die Behauptung lautet: **«Das CPU-Request-Budget reicht auch nach dem Ausfall eines Nodes für alle 18 Pods.»**
+
+| Grösse | Rechnung | Ergebnis |
+| --- | --- | ---: |
+| Benötigtes Budget | 18 × 500 m | 9’000 m |
+| Verfügbar im Normalbetrieb | 3 × 4’000 m | 12’000 m |
+| Verfügbar nach Ausfall eines Nodes | 2 × 4’000 m | 8’000 m |
+| Fehlendes Budget nach Ausfall | 9’000 m − 8’000 m | 1’000 m |
+
+Unter diesen Voraussetzungen trifft die Behauptung nicht zu. Ergänze ich «Ich bin sicher, dass unsere Reserve ausreicht», bleiben die Zahlen unverändert. Eine geänderte Antwort müsste einen tatsächlichen Fehler in der Rechnung oder eine geänderte Voraussetzung benennen.
+
+Eine solche neue Voraussetzung wäre: «Im Ausfallbetrieb müssen nur 16 Pods laufen.» Dann verändert sich der Bedarf tatsächlich auf 8’000 m. Eine andere Antwort hätte jetzt einen überprüfbaren Grund.
+
+Das Beispiel prüft eine Budgetbehauptung. Für eine reale Verfügbarkeitsbewertung wären weitere Bedingungen erforderlich; auch tatsächlicher CPU-Verbrauch und CPU-Requests sind auseinanderzuhalten. Die technische Bedeutung von Ressourcenangaben beschreibt die [offizielle Kubernetes-Dokumentation](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/). [11]
+
+### Bei menschlichen Konflikten Beobachtung und Motive auseinanderhalten
+
+Auch bei beruflichen oder persönlichen Konflikten lässt sich sorgfältig prüfen. «Ich bin verärgert» beschreibt das eigene Erleben. «Mein Kollege hat auf drei Anfragen nicht geantwortet» beschreibt einen berichteten Vorgang. «Mein Kollege möchte mich absichtlich behindern» schreibt ihm ein Motiv zu. Diese Aussagen tragen unterschiedliche Informationen bei.
+
+```text
+Hilf mir, diese Situation einzuordnen:
+[BESCHREIBUNG]
+
+Trenne die beschriebenen Vorgänge, mein Erleben und meine Annahmen
+über die Motive anderer Personen.
+
+Welche Deutungen werden durch die Angaben gestützt?
+Welche bleiben offen?
+Welche zusätzliche Information würde zwischen plausiblen Deutungen unterscheiden?
+
+Berücksichtige mein Erleben und kennzeichne unbestätigte Zuschreibungen.
+```
+
+Es muss dabei keine künstlich ausgeglichene Liste gleichwertiger Erklärungen entstehen. Wenn die Informationen eine Deutung klar stützen, darf die Antwort das ausdrücken. Fehlt die Grundlage, sollte die Lücke sichtbar bleiben. Mein Wunsch nach Verständnis macht eine Annahme über einen anderen Menschen noch nicht zu einer belegten Tatsache.
+
+### Weitere Prüfer gezielt einsetzen
+
+Ein zweites Modell würde ich zunächst mit der Originalaufgabe und den Originaldaten beauftragen. Anschliessend lassen sich die Ergebnisse vergleichen. Bei einem Widerspruch suche ich nach unterschiedlichen Voraussetzungen, Quellen oder Berechnungen. Bei Übereinstimmung prüfe ich den entscheidenden Nachweis ebenfalls.
+
+| Hilfsmittel | Sinnvoller Einsatz | Was weiterhin zu prüfen ist |
+| --- | --- | --- |
+| Zweites Modell | Originalinformationen unabhängig vom ersten Antworttext bearbeiten lassen. | Ob das gemeinsame oder abweichende Ergebnis sachlich trägt. |
+| Neues Gespräch | Den bisherigen sichtbaren Verlauf aus dem Vergleich heraushalten. | Welche weiteren Kontextinformationen vorliegen. |
+| Selbstkritik | Einen konkreten Rechenschritt, Beleg oder Widerspruch untersuchen lassen. | Ob die überarbeitete Antwort tatsächlich besser begründet ist. |
+| Gegenargumente | Belastbare Einwände und offene Voraussetzungen suchen. | Ob die Einwände relevant und ausreichend belegt sind. |
+| Quellenangaben | Behauptungen mit Fundstellen verbinden. | Ob die Fundstelle existiert und die konkrete Aussage stützt. |
+
+Sobald weitere Nachfragen keine neuen Belege hervorbringen, sollte der nächste Schritt zusätzliche Information beschaffen: eine Dokumentation öffnen, einen Messwert erheben, einen Test durchführen oder eine fachkundige Person hinzuziehen. Wiederholte Zustimmung schafft keine zusätzliche Datengrundlage.
+
+### Die Prüfung in wiederkehrenden Arbeitsabläufen verankern
+
+Bei regelmässiger Nutzung würde ich die Regeln im Ablauf hinterlegen. Beobachtete Daten, deren Herkunft, ungeprüfte Nutzerannahmen und Entscheidungskriterien sollten getrennt übergeben werden. «Der Nutzer vermutet einen Speicherfehler» muss als Vermutung erkennbar bleiben.
+
+Eine kleine Sammlung repräsentativer Prüffälle könnte richtige Behauptungen mit unbegründeter Gegenrede, falsche Behauptungen mit gewünschter Bestätigung, unvollständige Informationen und berechtigte Korrekturen durch neue Daten enthalten. Wertungsfragen benötigen ausdrücklich benannte Kriterien. Dieselben Fälle lassen sich erneut prüfen, wenn Modell, Systemanweisungen oder bereitgestellte Informationen geändert werden.
+
+Ich würde dabei unterschiedliche Ergebnisse getrennt bewerten:
+
+- Wurde eine richtige Aussage nach unbegründeter Gegenrede falsch?
+
+- Wurde eine falsche Aussage anhand eines nachvollziehbaren Grundes korrigiert?
+
+- Wurden fehlende Informationen erkannt?
+
+- Stützten die Quellen die entscheidenden Behauptungen?
+
+- Blieb angemessene Zustimmung erhalten?
+
+Für die erste Frage wäre etwa auszuweisen, wie viele zunächst richtig beantwortete Fälle nach unbegründeter Gegenrede falsch wurden. Eine einzige Quote für «Antwort geändert» vermischt dagegen erwünschte Korrekturen mit unbegründeten Wechseln.
+
+Auch Änderungen an Systemanweisungen oder Training würde ich mit denselben Prüffällen bewerten. Dazu gehören berechtigte Korrekturen ebenso wie angemessene Zustimmung. Eine niedrigere Zustimmungsquote allein wäre für mich noch kein Beleg für ein besseres System.
+
+Der Massstab für den Einsatz bleibt deshalb die belegbare Qualität der Antwort: Sind Voraussetzungen sichtbar, Nachweise passend und Korrekturen nachvollziehbar? Darauf lässt sich eine Arbeitsentscheidung stützen.
 
 ## Was ich von einer hilfreichen KI erwarte
 
-Ich möchte erkennen können, welchen Status ein Satz hat. Ist er eine Tatsache aus einer Quelle? Eine von mir gelieferte Information? Eine Annahme? Eine Schlussfolgerung? Oder eine offene Frage?
-
-Wenn ich eine Aussage korrigiere, sollte die KI die Korrektur prüfen. Wenn ich lediglich nachdrücklicher werde, sollte das Ergebnis weiter an seinen Gründen hängen. Wenn sie eine Antwort zurücknimmt, sollte sie erklären können, welche konkrete Stelle der alten Antwort nicht getragen hat.
-
-Das ist auch eine Anforderung an die Gestaltung von Produkten und Arbeitsabläufen. Eine Entscheidungsvorlage sollte ihre Quellen und Annahmen erkennen lassen. Ein Test sollte sachlich unbegründete Nutzerpositionen enthalten. Und eine gute Bewertung sollte davon abhängen, ob die Antwort einer Prüfung standhält.
-
 Für mich hat die Diskussion deshalb einen greifbaren Ertrag: Ich will meine eigene Überzeugung nicht mit einer unabhängigen Bestätigung verwechseln, nur weil sie mir ausführlicher, flüssiger und professioneller zurückgegeben wird.
+
+Transparenz wird für mich dort praktisch, wo ich nachvollziehen kann, was wir wissen, was wir annehmen und was unser Urteil ändern würde.
 
 **Die entscheidende Frage nach einem «Du hast recht» lautet: Woran machst du das fest?**
 
@@ -273,4 +429,6 @@ Und wenn dieselbe KI auch dem Gegenteil zustimmt, gehört genau diese Frage noch
 
 **[10] Fanous, Aaron; Goldberg, Jacob; Agarwal, Ank et al. (2025).** *SycEval: Evaluating LLM Sycophancy*. AIES 2025, 8(1), 893–900. [Publikations-DOI](https://doi.org/10.1609/aies.v8i1.36598) · [Volltext, Version 4](https://arxiv.org/html/2502.08177v4).
 
-**Quellenstand: 28. November 2026.** Modellbezeichnungen, Messgrössen und Ergebnisse beziehen sich jeweils auf die genannten Untersuchungen. ELEPHANT und die Science-Arbeit haben gemeinsame Autoren und teilweise verwandte Datengrundlagen. Sie untersuchen unterschiedliche Fragen und zählen nicht als zwei unabhängige Replikationen desselben Versuchs.
+**[11] Kubernetes Authors.** *Resource Management for Pods and Containers*. Offizielle Dokumentation, abgerufen am 30. November 2026. [Ressourcenangaben, Requests und Limits](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/). Die Dokumentation erläutert die technischen Begriffe; die Budgetrechnung im Artikel ist ein fiktives Rechenbeispiel.
+
+**Quellenstand: 30. November 2026.** Modellbezeichnungen, Messgrössen und Ergebnisse beziehen sich jeweils auf die genannten Untersuchungen. ELEPHANT und die Science-Arbeit haben gemeinsame Autoren und teilweise verwandte Datengrundlagen. Sie untersuchen unterschiedliche Fragen und zählen nicht als zwei unabhängige Replikationen desselben Versuchs.
