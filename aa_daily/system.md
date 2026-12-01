@@ -554,3 +554,34 @@ systemctl [start|stop|restart|status|enable|disable|mask] <svc-name>
 ```bash
 systemctl is-enabled <svc-name>
 ```
+
+## Recover a Corrupted rpmdb (Berkeley DB)
+
+Symptom: every `rpm`/`dnf` invocation fails with messages like `rpmdb: BDB0113 ... DB_RUNRECOVERY ... cannot open Packages database in /var/lib/rpm`.
+
+Common cause: the host was rebooted or hard-shut down while a package transaction was writing the rpmdb (e.g. an unattended `dnf -y update` followed by a reboot), leaving Berkeley DB recovery artifacts / a dirty transaction behind.
+
+Do not just keep retrying — recovery cannot complete in-place once the database is dirty.
+
+```bash
+# 1. Confirm no rpm/dnf processes are running
+ps -eo pid,user,cmd | grep -E 'rpm|dnf' | grep -v grep
+
+# 2. Back up the corrupted database before touching it (keep 0700, root-only)
+install -d -m 0700 -o root -g root /srv/backup/rpm
+cp -a /var/lib/rpm /srv/backup/rpm/rpm-$(date +%Y%m%d%H%M%S)
+
+# 3. Rebuild the rpmdb from installed package headers (can take 10+ minutes)
+rpm --rebuilddb -v
+
+# 4. Verify
+rpm -qa | wc -l
+dnf history
+dnf check
+```
+
+Notes:
+- `rpm --rebuilddb` regenerates the database from the installed packages; it is the standard recovery path, but it does not validate package files in the filesystem. Compare the package count and any transaction history afterwards.
+- Stale `__db.*` recovery artifacts may remain in `/var/lib/rpm` after a failed in-place recovery; once the rebuilt database opens cleanly they are harmless and can be left in place.
+- Keep the `/srv/backup/rpm/...` backup until the package state is verified and the host has run normally; if the rebuilt database proves unusable, restore the backup, then `restorecon -v` and re-check.
+- Log the recovery (e.g. `/CHANGES.md`) and investigate why the transaction was interrupted — an unattended automation (Ansible/rundeck) that rebooted mid-`dnf update` will recreate the same failure.
