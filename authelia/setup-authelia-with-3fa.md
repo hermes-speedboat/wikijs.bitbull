@@ -2,10 +2,10 @@
 title: setup authelia with 3fa
 description: Integrate FreeIPA password and TOTP with an additional Authelia WebAuthn step, and connect Open WebUI through OIDC.
 published: true
-date: 2026-12-01T09:03:12.000Z
-tags: authelia, freeipa, security, webauthn, oidc, kubernetes
+date: 2026-12-01T09:07:41.329Z
+tags: freeipa, kubernetes, security, authelia, webauthn, oidc
 editor: markdown
-dateCreated: 2026-12-01T09:03:12.000Z
+dateCreated: 2026-12-01T09:06:45.385Z
 ---
 
 # setup authelia with 3fa
@@ -41,13 +41,13 @@ FreeIPA username + password AND FreeIPA TOTP
 Authelia WebAuthn
     |
     +---- YubiKey ---------------------------+
-    |                                       |
+    |                                        |
     +---- OR Vaultwarden-stored passkey -----+
-                                            |
-                                            v
+                                             |
+                                             v
                           Authelia application-admission policy
-                                            |
-                                            v
+                                             |
+                                             v
                           OIDC callback -> Open WebUI identity and role
 ```
 
