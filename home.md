@@ -2,7 +2,7 @@
 title: Welcome
 description: Welcome
 published: true
-date: 2026-11-19T05:36:30.864Z
+date: 2026-12-01T08:11:15.371Z
 tags: 
 editor: markdown
 dateCreated: 2026-02-13T09:06:58.094Z
@@ -17,7 +17,7 @@ dateCreated: 2026-02-13T09:06:58.094Z
      <br><br><br>
 # Business Bucket List
 * [OWASP Kubernetes Top 10](https://kubernetes-top10.owasp.org/)  
-* [OWASP Top 10 for Large Language Model Applications](https://owasp.org/projects/top-10-for-large-language-model-applications)
+* ✅ [OWASP Top 10 for Large Language Model Applications](https://owasp.org/projects/top-10-for-large-language-model-applications)
 * [OpenTelemetry - Getting Started](https://opentelemetry.io/docs/getting-started/ops/)
 * ✅ [Miniconda (uv did better job and is fully OpenSource)](https://www.anaconda.com/docs/getting-started/miniconda/install/linux-install)
 * ✅ [Paperless Document Management](https://docs.paperless-ngx.com/)
