@@ -1,14 +1,14 @@
 ---
-title: "Prompt Injection: Wie KI-Agenten fremde Anweisungen übernehmen – und was dagegen hilft"
-description: "Angriffswege, belegte Fallbeispiele und Schutzarchitekturen für LLM-Agenten – mit konkreten Tipps für den sicheren Einsatz im Alltag."
+title: Prompt Injection: Wie KI-Agenten fremde Anweisungen übernehmen
+description: Angriffswege, belegte Fallbeispiele und Schutzarchitekturen für LLM-Agenten – mit konkreten Tipps für den sicheren Einsatz im Alltag.
 published: true
-date: 2026-12-01T10:30:24Z
+date: 2026-12-02T18:58:53.086Z
 tags: blog, ai, security
 editor: markdown
-dateCreated: 2026-12-01T10:30:24Z
+dateCreated: 2026-12-02T05:41:29.431Z
 ---
 
-# Prompt Injection: Wie KI-Agenten fremde Anweisungen übernehmen – und was dagegen hilft
+# Prompt Injection
 
 **Zum Anschauen: KI-Prompt-Injections**
 
