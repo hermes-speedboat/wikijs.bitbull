@@ -1,14 +1,14 @@
 ---
-title: "Archiv & Versionsbezug"
+title: "Archiv"
 description: "Ältere Anleitungen und Videos zu bestimmten Hermes-Releases."
 published: true
-date: 2026-12-17T18:10:20.645Z
+date: 2026-12-17T19:12:58.451Z
 tags: ai, hermes, tutorials, releases
 editor: markdown
 dateCreated: 2026-12-17T18:10:20.645Z
 ---
 
-[← Video-Index](/en/hermes/tutorials)
+[← Tutorials](/en/hermes/tutorials)
 
 **Versionsangabe:** „Im Video behandelt“ ist durch die Beschreibung belegt. Sonst bezeichnet die Versionsnummer das zuletzt veröffentlichte stabile Hermes-Agent-Release zum bekannten Zeitpunkt bzw. den Tagesstand (23:59 UTC) – nicht die nachgewiesene Installation des Creators.
 

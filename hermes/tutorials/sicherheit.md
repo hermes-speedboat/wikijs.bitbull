@@ -1,14 +1,14 @@
 ---
-title: "Sicherheit & kontrollierter Betrieb"
+title: "Sicherheit"
 description: "Hermes kontrolliert betreiben und Freigaben absichern."
 published: true
-date: 2026-12-17T18:10:20.645Z
+date: 2026-12-17T19:12:58.451Z
 tags: ai, hermes, tutorials, security
 editor: markdown
 dateCreated: 2026-12-17T18:10:20.645Z
 ---
 
-[← Video-Index](/en/hermes/tutorials)
+[← Tutorials](/en/hermes/tutorials)
 
 **Versionsangabe:** „Im Video behandelt“ ist durch die Beschreibung belegt. Sonst bezeichnet die Versionsnummer das zuletzt veröffentlichte stabile Hermes-Agent-Release zum bekannten Zeitpunkt bzw. den Tagesstand (23:59 UTC) – nicht die nachgewiesene Installation des Creators.
 
