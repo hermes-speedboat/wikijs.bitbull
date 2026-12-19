@@ -2,7 +2,7 @@
 title: Mint Hints
 description: Some useful notes about my Mint Desktops
 published: true
-date: 2026-12-19T10:29:20.000Z
+date: 2026-12-19T10:38:52.000Z
 tags: mint
 editor: markdown
 dateCreated: 2026-12-09T05:24:29.394Z
@@ -21,87 +21,110 @@ joe@thin:~$ gsettings get org.cinnamon.desktop.session idle-delay
 uint32 14400
 ```
 
-### Restore sleeping monitors after screen unlock
+### Restore the monitor layout after power saving
 
-On Cinnamon with X11, a fingerprint unlock can finish while some monitors are still asleep. On my setup the first `autorandr` run wakes the missing displays. Waiting **between** runs gives them time to appear before the second profile detection:
+**Linux Mint · Cinnamon · X11**
+
+Before locking the screen, all monitors have the right resolution, position and primary display. After power saving, some monitors wake up late or stay dark. Even when all screens are back, the desktop layout can be wrong.
+
+#### 1. Save the working layout
+
+Wake **all** monitors. In **System Settings → Display**, arrange them, set the resolutions and primary display, then apply. Run the following in a Bash terminal on that desktop. Only the package installation needs `sudo`.
+
+```bash
+echo "$XDG_SESSION_TYPE"    # x11
+sudo apt install autorandr libglib2.0-bin
+autorandr --list
+```
+
+Use a new profile name, e.g. `office`. If you already have the correct profile, skip `--save`. Never save the broken layout over the good one.
+
+```bash
+autorandr --save office
+autorandr --detected
+autorandr --current
+```
+
+Both lists should include `office`. If several profiles match the same monitors, `--change` picks the first match. Resolve that ambiguity before automating.
+
+#### 2. Try the fix after the monitors go to sleep
+
+Lock the screen, wait for the monitors to enter power saving, then unlock. If the layout is wrong, run:
 
 ```bash
 /usr/bin/autorandr --change --force ; sleep 3 ; /usr/bin/autorandr --change --force
 ```
 
-Test this in the desktop session first. Check `autorandr --detected` with all displays awake. `--change` selects a matching saved profile; `--force` reapplies it even if it already looks current.
+On my setup some monitors only wake up **after the first call**. The second call detects the outputs again and reapplies the matching profile. That is why the pause goes **between** calls. If this does not restore the layout, check `autorandr --detected` and `xrandr --query` before adding the hook.
 
-#### Listen on the Cinnamon session bus
+#### 3. Run it automatically on unlock
 
-Use the desktop user, not root or a PAM hook. Cinnamon's `ActiveChanged` reports screensaver activity, not successful authentication. With immediate locking, a transition from active to inactive is a useful trigger. With a lock delay, dismissing an unlocked screensaver can also trigger it.
-
-Save as `~/.local/bin/screensaver-hook` (Python 3 with PyGObject). The listener ignores an initial `false` and repeated `false` signals. A file lock prevents duplicate listeners. The two calls run serially, even if the first exits with an error.
-
-```python
-#!/usr/bin/python3
-import fcntl
-import subprocess
-import syslog
-import time
-
-from gi.repository import Gio, GLib
-
-lock = open(__file__, 'rb')
-fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-syslog.openlog('screensaver-hook')
-active = False
-
-
-def changed(bus, sender, path, interface, signal, params):
-    global active
-    previous, active = active, params.unpack()[0]
-    if not previous or active:
-        return
-    for attempt in (1, 2):
-        if attempt == 2:
-            time.sleep(3)
-        result = subprocess.run(['/usr/bin/autorandr', '--change', '--force'])
-        syslog.syslog(f'pass {attempt}: exit {result.returncode}')
-
-
-name = 'org.cinnamon.ScreenSaver'
-bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
-bus.signal_subscribe(name, name, 'ActiveChanged', '/org/cinnamon/ScreenSaver',
-                     None, Gio.DBusSignalFlags.NONE, changed)
-syslog.syslog('listening')
-GLib.MainLoop().run()
-```
-
-#### Start and verify
-
-Run the listener in a terminal first. Lock the desktop, let the monitors sleep, then unlock. Check that the layout returns and that the journal shows one pair of exit codes. Stop the foreground test with `Ctrl+C` before enabling autostart.
+Paste both blocks as your desktop user. The first creates the hook. It waits for Cinnamon's screensaver to go from active to inactive, so starting it does not change the displays. With delayed locking, dismissing the screensaver can also trigger it.
 
 ```bash
-chmod 700 ~/.local/bin/screensaver-hook
-~/.local/bin/screensaver-hook
-```
-
-In a second terminal:
-
-```bash
-journalctl -t screensaver-hook --since '5 minutes ago'
-xrandr --listmonitors
-```
-
-For subsequent logins, add the listener to Cinnamon autostart. The subshell refuses to overwrite an existing entry.
-
-```bash
-mkdir -p ~/.config/autostart
 (
-  set -C
+  set -eC
+  mkdir -p ~/.local/bin
+  cat > ~/.local/bin/screensaver-hook <<'HOOK'
+#!/bin/bash
+exec 9<"$0"
+flock -n 9 || exit 0
+armed=no
+stdbuf -oL gdbus monitor --session --dest org.cinnamon.ScreenSaver \
+  --object-path /org/cinnamon/ScreenSaver |
+while IFS= read -r line; do
+  case "$line" in
+    *'org.cinnamon.ScreenSaver.ActiveChanged (true,)') armed=yes ;;
+    *'org.cinnamon.ScreenSaver.ActiveChanged (false,)')
+      [[ $armed == yes ]] || continue
+      armed=no
+      /usr/bin/autorandr --change --force ; sleep 3 ; /usr/bin/autorandr --change --force
+      logger -t screensaver-hook "Second autorandr exit: $?"
+      ;;
+  esac
+done
+HOOK
+  chmod 700 ~/.local/bin/screensaver-hook
+)
+```
+
+The second adds the hook to Cinnamon's startup applications. Both blocks refuse to overwrite existing files.
+
+```bash
+(
+  set -eC
+  mkdir -p ~/.config/autostart
   cat > ~/.config/autostart/screensaver-hook.desktop <<EOF
 [Desktop Entry]
 Type=Application
-Name=Restore displays after unlock
+Name=Restore monitor layout on unlock
 Exec="$HOME/.local/bin/screensaver-hook"
 OnlyShowIn=X-Cinnamon;
 EOF
 )
 ```
 
-Log out and back in. Check for `listening` in the journal and repeat the unlock test. To remove the hook, delete only the autostart entry and script created above, then log out and back in to end the running listener. The saved monitor profiles stay in place.
+#### 4. Compare before and after
+
+Log out and back in once to start the hook. With the layout correct, capture the active outputs, primary flag, resolutions and positions:
+
+```bash
+before=$(xrandr --query | grep ' connected ')
+printf '%s\n' "$before"
+```
+
+Lock the screen, wait for power saving, unlock and let both calls finish. In the **same terminal**:
+
+```bash
+journalctl -t screensaver-hook --since '5 minutes ago'
+autorandr --current
+diff -u <(printf '%s\n' "$before") <(xrandr --query | grep ' connected ')
+```
+
+Expect `Second autorandr exit: 0`, the saved profile and **no diff**. Check that every panel is actually awake. An unchanged X11 layout alone cannot tell you that.
+
+**Undo:** Remove only the two files created above and log out and back in. Keep the saved profile for manual use.
+
+```bash
+rm -i ~/.config/autostart/screensaver-hook.desktop ~/.local/bin/screensaver-hook
+```
