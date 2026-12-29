@@ -2,10 +2,10 @@
 title: Qwen Scope
 description: Overview and practical use cases for Qwen Scope.
 published: true
-date: 2026-10-26T14:13:29.020Z
-tags: ai
+date: '2026-12-29T19:10:58.682Z'
+tags: []
 editor: markdown
-dateCreated: 2026-05-06T04:06:34.999Z
+dateCreated: '2026-05-06T04:06:34.999Z'
 ---
 
 # Qwen Scope
@@ -79,6 +79,7 @@ A good, everyday use case for LinkedIn is **“reducing unwanted code-switching 
 
 The process can be visualized as follows. The logic follows directly from the official workflows for inference, data, and SFT.
 
+::block-diagram
 ```mermaid
 flowchart TD
     A[Collect German support prompts] --> B[Generate baseline responses with Qwen model]
@@ -94,6 +95,7 @@ flowchart TD
     K --> L[Re-evaluate]
     L --> M[Less code-switching and more stable German responses]
 ```
+::
 
 ## Comparison with Similar Tools
 

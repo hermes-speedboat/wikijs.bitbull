@@ -1,4 +1,14 @@
 ---
+title: cis-l1-rocky10-poc
+description: ''
+published: true
+date: '2026-12-29T19:11:00.505Z'
+tags: []
+editor: markdown
+dateCreated: '2026-12-29T16:39:10.630Z'
+---
+
+---
 title: POC: CIS L1 - Rocky10
 description: Here we test CIS L1 hardening on Rocky Linux 10
 published: true
@@ -11,6 +21,7 @@ dateCreated: 2026-06-02T05:22:35.435Z
 # Rocky 10 CIS Level 1 Hardening with an Ansible Control Node
 ## Hardening flow
 
+::block-diagram
 ```mermaid
 flowchart TD
     classDef target fill:#fff3cd,stroke:#d39e00,color:#3b2f00,stroke-width:2px;
@@ -36,6 +47,7 @@ flowchart TD
     M --> N[Normalize compliance summaries for Git drift detection on control node]:::control
     N --> O[Review remaining findings and approve follow-up remediation]:::control
 ```
+::
 
 
 Purpose of this page: define a traceable workflow for hardening Rocky Linux 10 VMs from a central Ansible control node according to CIS Server Level 1, rebooting them, scanning them, and later checking them for drift.

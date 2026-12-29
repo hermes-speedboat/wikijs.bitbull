@@ -2,10 +2,10 @@
 title: Quadlet getting started
 description: Compare with Docker compose and examples
 published: true
-date: 2026-10-26T14:13:22.201Z
-tags: podman, container, docker
+date: '2026-12-29T19:11:00.890Z'
+tags: []
 editor: markdown
-dateCreated: 2026-04-18T05:41:00.509Z
+dateCreated: '2026-04-18T05:41:00.509Z'
 ---
 
 # Podman Quadlet Getting Started
@@ -63,6 +63,7 @@ Because no literal Compose file was included in the prompt, the translation belo
 
 The most faithful Quadlet translation on a single host is **not** a `.pod`. Podman pods intentionally share one network stack and IP address across pod members, whereas Compose services normally communicate over a shared application network while retaining distinct service identities. For a Compose-style `web`/`redis` pair, a shared Quadlet `.network` with explicit container names or aliases is the closer match.
 
+::block-diagram
 ```mermaid
 flowchart TD
     A[systemctl start web.service] --> B[app-network.service]
@@ -74,6 +75,7 @@ flowchart TD
     F --> G[web.service starts]
     G --> H[web connects to redis:6379 on app network]
 ```
+::
 
 That startup sequence is based on Podman’s documented dependency translation between Quadlet units, automatic dependencies created by special resource references such as `.network` and `.volume`, and the `Notify=healthy` behavior documented for Quadlet container units. The actual sequence below is therefore an intentional systemd graph, not a single Compose-native dependency object. 
 
@@ -372,4 +374,4 @@ These commands come directly from Podman’s Quadlet, healthcheck, auto-update, 
 | `Restart=` / `TimeoutStartSec=` | `[Service]` | Standard systemd lifecycle controls used by generated units |
 | `WantedBy=` | `[Install]` | Boot or login activation target; this is the supported persistence mechanism for Quadlet-generated services |
 
-This key summary is compiled from the official Podman Quadlet reference and examples. 
+This key summary is compiled from the official Podman Quadlet reference and examples.
